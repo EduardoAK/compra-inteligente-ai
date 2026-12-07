@@ -67,7 +67,7 @@ export function SettingsPage() {
             <input
               type="number"
               min="1"
-              step="10"
+              step="0.01"
               value={budget}
               onChange={(e) => setBudget(e.target.value)}
               className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
@@ -80,6 +80,7 @@ export function SettingsPage() {
               type="number"
               min="10"
               max="100"
+              step="1"
               value={threshold}
               onChange={(e) => setThreshold(e.target.value)}
               className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"

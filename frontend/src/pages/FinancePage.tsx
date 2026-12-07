@@ -120,7 +120,7 @@ export function FinancePage() {
             <label className="block text-xs font-semibold text-slate-700 mb-1">Limite Mensal (R$)</label>
             <input
               type="number"
-              step="10"
+              step="0.01"
               min="1"
               value={limitInput}
               onChange={(e) => setLimitInput(e.target.value)}
@@ -134,6 +134,7 @@ export function FinancePage() {
               type="number"
               min="10"
               max="100"
+              step="1"
               value={alertInput}
               onChange={(e) => setAlertInput(e.target.value)}
               className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
