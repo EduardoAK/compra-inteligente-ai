@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, inspect
 from sqlalchemy.orm import sessionmaker
 
-from app.core.database import Base, get_db
+from app.core.database import Base, get_db, normalize_database_url
 from app.core.seed import seed_initial_data
 from app.main import app
 
@@ -87,3 +87,9 @@ def test_settings_read_and_update_persistence(tmp_path: Path) -> None:
     finally:
         app.dependency_overrides.clear()
         test_engine.dispose()
+
+
+def test_normalize_database_url_for_cloud_postgres() -> None:
+    assert normalize_database_url("postgres://u:p@host/db") == "postgresql+psycopg://u:p@host/db"
+    assert normalize_database_url("postgresql://u:p@host/db") == "postgresql+psycopg://u:p@host/db"
+    assert normalize_database_url("sqlite:///./local.db") == "sqlite:///./local.db"

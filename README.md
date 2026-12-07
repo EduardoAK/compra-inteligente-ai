@@ -188,3 +188,18 @@ npm run build
 - **Portais estaduais da SEFAZ:** cada UF possui layout HTML próprio e diversos estados adotam CAPTCHA/Turnstile/Cloudflare. Respeitando os limites do serviço, o sistema não tenta burlar proteções anti-bot; nesses casos, orienta a importação do XML autorizado ou cadastro manual.
 - **Acesso à câmera no navegador:** navegadores modernos exigem contexto seguro (`http://localhost` ou `https://`) para liberar a webcam/câmera.
 - **Classificação nutricional sem tabela nutricional oficial:** como cupons fiscais trazem apenas a descrição comercial resumida do produto (sem rótulo nutricional em gramas de sódio/açúcar), itens ambíguos são marcados como `estimada` ou `desconhecida`. A pontuação nutricional é educativa e não substitui avaliação clínica individual.
+
+---
+
+## 12. Deploy em Produção (Netlify + Render / Railway)
+
+O **Netlify** hospeda o frontend React com HTTPS gratuito (essencial para liberar a câmera do QR Code em celulares), enquanto o backend Python/FastAPI e o banco PostgreSQL rodam em **Render** ou **Railway**:
+
+1. **Backend + PostgreSQL (Render ou Railway):**
+   - No Render, você pode usar o arquivo `render.yaml` incluído na raiz (ou criar um *Web Service* com `Root Directory = backend`, *Build* `pip install -r requirements.txt` e *Start* `uvicorn app.main:app --host 0.0.0.0 --port $PORT`).
+   - Conecte um banco **PostgreSQL** e defina `DATABASE_URL` (o sistema converte automaticamente `postgres://` ou `postgresql://` para `postgresql+psycopg://`).
+2. **Frontend (Netlify):**
+   - Conecte o repositório no Netlify — o arquivo `netlify.toml` na raiz já define `base = "frontend"`, `command = "npm run build"`, `publish = "dist"` e redirecionamento SPA (`/* -> /index.html`).
+   - Em **Environment variables** do Netlify, adicione `VITE_API_URL=https://sua-api.onrender.com/api/v1`.
+3. **CORS no Backend:**
+   - Adicione a URL gerada pelo Netlify em `CORS_ORIGINS` no painel do backend (ex.: `https://compra-inteligente-ai.netlify.app`).
