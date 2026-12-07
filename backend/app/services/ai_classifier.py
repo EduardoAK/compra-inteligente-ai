@@ -193,8 +193,9 @@ TAXONOMY_RULES: list[tuple[tuple[str, ...], str, str, float]] = [
     (
         (
             "salgadinho", "chips", "doritos", "cheetos", "macarrao instantaneo", "miojo",
-            "lasanha congelada", "pizza congelada", "margarina", "tempero pronto",
-            "caldo galinha", "maionese", "ketchup", "batata palha", "cereal matinal",
+            "lasanha", "lasanha congelado", "lasanha congelada", "pizza congelada", "pizza congelado",
+            "margarina", "tempero pronto", "caldo galinha", "maionese", "ketchup",
+            "batata palha", "cereal matinal",
         ),
         "Alimentação",
         "Alimentos ultraprocessados",

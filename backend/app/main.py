@@ -7,6 +7,7 @@ from app.core.config import settings
 from app.core.seed import init_db
 from app.routers.finance import router as finance_router
 from app.routers.invoices import router as invoices_router
+from app.routers.nutrition import router as nutrition_router
 from app.routers.products import router as products_router
 from app.routers.system import router as system_router
 
@@ -39,6 +40,7 @@ def create_app() -> FastAPI:
     app.include_router(invoices_router)
     app.include_router(products_router)
     app.include_router(finance_router)
+    app.include_router(nutrition_router)
 
     @app.get("/health", tags=["Sistema"])
     def health_check() -> dict[str, str]:
