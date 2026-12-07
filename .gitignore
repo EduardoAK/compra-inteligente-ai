@@ -1,0 +1,31 @@
+# Dependências e Ambientes
+node_modules/
+frontend/dist/
+frontend/.vite/
+backend/venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Banco de dados local e arquivos gerados
+*.db
+*.sqlite
+*.sqlite3
+
+# Segredos e variáveis de ambiente locais
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Logs, temporários e pacotes de entrega
+*.log
+*.tmp
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
