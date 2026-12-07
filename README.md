@@ -2,6 +2,11 @@
 
 Plataforma Full Stack inteligente para controle de compras de supermercado via leitura de QR Code de NFC-e, categorização automática de produtos por Inteligência Artificial, gestão financeira em Reais (R$) e análise da qualidade nutricional das compras.
 
+### Demonstração Online (Produção)
+- **Aplicação Web (Netlify):** https://compra-inteligente-ai.netlify.app
+- **Documentação Interativa da API (Swagger / Render):** https://compra-inteligente-ai.onrender.com/docs
+- **Banco em Produção:** PostgreSQL (Supabase)
+
 ---
 
 ## 1. Objetivo e Problema Resolvido
@@ -96,14 +101,26 @@ compra-inteligente-ai/
 ## 6. Como Instalar e Configurar
 
 ### Pré-requisitos
+- **Git**
 - **Python 3.12+**
 - **Node.js 20+** e **npm**
 
-### Variáveis de Ambiente
+### 1. Clonar o Repositório
+```bash
+git clone https://github.com/EduardoAK/compra-inteligente-ai.git
+cd compra-inteligente-ai
+```
+
+### 2. Variáveis de Ambiente
 Copie o arquivo de exemplo na raiz do projeto:
 
+**Windows (PowerShell):**
 ```powershell
 Copy-Item .env.example .env
+```
+**Linux / macOS:**
+```bash
+cp .env.example .env
 ```
 
 Principais variáveis em `.env`:
@@ -112,35 +129,50 @@ Principais variáveis em `.env`:
 - `AI_API_KEY`: chave opcional **somente no backend** (nunca exponha no frontend nem no Git).
 - `VITE_API_URL`: URL da API consumida pelo frontend (`http://127.0.0.1:8000/api/v1`).
 
-### Instalação do Backend
+### 3. Instalação do Backend
 
+**Windows (PowerShell):**
 ```powershell
 cd backend
 python -m venv venv
 .\venv\Scripts\pip.exe install -r requirements.txt
 ```
+**Linux / macOS:**
+```bash
+cd backend
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
 
-### Instalação do Frontend
+### 4. Instalação do Frontend
 
-```powershell
+```bash
 cd frontend
 npm install
 ```
 
 ---
 
-## 7. Como Executar
+## 7. Como Executar Localmente
 
 ### 1. Iniciar o Backend (porta 8000)
+
+**Windows (PowerShell):**
 ```powershell
 cd backend
 .\venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+**Linux / macOS:**
+```bash
+cd backend
+./venv/bin/uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 Documentação interativa da API disponível em: `http://127.0.0.1:8000/docs`
 
 ### 2. Iniciar o Frontend (porta 5173)
 Em outro terminal:
-```powershell
+```bash
 cd frontend
 npm run dev
 ```
@@ -169,9 +201,15 @@ Acesse no navegador: `http://localhost:5173`
 ## 10. Como Executar os Testes
 
 ### Testes do Backend (`pytest`)
+**Windows (PowerShell):**
 ```powershell
 cd backend
 .\venv\Scripts\python.exe -m pytest -v
+```
+**Linux / macOS:**
+```bash
+cd backend
+./venv/bin/pytest -v
 ```
 
 ### Testes e Build do Frontend (`Vitest` + `TypeScript`)
