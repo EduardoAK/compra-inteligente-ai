@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+  <NFe>
+    <infNFe Id="NFe43261200000000000191650010000001231000001234" versao="4.00">
+      <ide>
+        <cUF>43</cUF>
+        <natOp>VENDA CONSUMIDOR</natOp>
+        <mod>65</mod>
+        <dhEmi>2026-12-03T18:24:10-03:00</dhEmi>
+      </ide>
+      <emit>
+        <CNPJ>00000000000191</CNPJ>
+        <xNome>SUPERMERCADO MODELO SUL LTDA</xNome>
+        <enderEmit>
+          <xMun>CARLOS BARBOSA</xMun>
+          <UF>RS</UF>
+        </enderEmit>
+      </emit>
+      <det nItem="1">
+        <prod>
+          <cProd>101</cProd>
+          <xProd>BANANA PRATA KG</xProd>
+          <uCom>KG</uCom>
+          <qCom>1.4500</qCom>
+          <vUnCom>6.9000</vUnCom>
+          <vProd>10.01</vProd>
+        </prod>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>102</cProd>
+          <xProd>PEITO FRANGO RESF KG</xProd>
+          <uCom>KG</uCom>
+          <qCom>1.2000</qCom>
+          <vUnCom>21.5000</vUnCom>
+          <vProd>25.80</vProd>
+        </prod>
+      </det>
+      <det nItem="3">
+        <prod>
+          <cProd>103</cProd>
+          <xProd>ARROZ BRANCO T1 5KG</xProd>
+          <uCom>UN</uCom>
+          <qCom>1.0000</qCom>
+          <vUnCom>28.9000</vUnCom>
+          <vProd>28.90</vProd>
+        </prod>
+      </det>
+      <det nItem="4">
+        <prod>
+          <cProd>104</cProd>
+          <xProd>REFRIG COLA PET 2L</xProd>
+          <uCom>UN</uCom>
+          <qCom>2.0000</qCom>
+          <vUnCom>9.5000</vUnCom>
+          <vProd>19.00</vProd>
+        </prod>
+      </det>
+      <det nItem="5">
+        <prod>
+          <cProd>105</cProd>
+          <xProd>DET LIQ NEUTRO 500ML</xProd>
+          <uCom>UN</uCom>
+          <qCom>2.0000</qCom>
+          <vUnCom>2.7500</vUnCom>
+          <vProd>5.50</vProd>
+        </prod>
+      </det>
+      <total>
+        <ICMSTot>
+          <vNF>89.21</vNF>
+        </ICMSTot>
+      </total>
+    </infNFe>
+  </NFe>
+</nfeProc>
