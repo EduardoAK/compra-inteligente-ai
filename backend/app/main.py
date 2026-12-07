@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.seed import init_db
 from app.routers.invoices import router as invoices_router
+from app.routers.products import router as products_router
 from app.routers.system import router as system_router
 
 
@@ -35,6 +36,7 @@ def create_app() -> FastAPI:
 
     app.include_router(system_router)
     app.include_router(invoices_router)
+    app.include_router(products_router)
 
     @app.get("/health", tags=["Sistema"])
     def health_check() -> dict[str, str]:
