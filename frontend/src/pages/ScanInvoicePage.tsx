@@ -33,6 +33,7 @@ export function ScanInvoicePage() {
   const scannerRef = useRef<Html5Qrcode | null>(null)
 
   const [qrInput, setQrInput] = useState('')
+  const [scannedBanner, setScannedBanner] = useState<string | null>(null)
   const [lookupResult, setLookupResult] = useState<QRCodeLookupResponse | null>(null)
   const [importedInvoice, setImportedInvoice] = useState<Invoice | null>(null)
   const [loading, setLoading] = useState(false)
@@ -61,9 +62,10 @@ export function ScanInvoicePage() {
     setCameraActive(false)
   }
 
-  const handleQrDecoded = async (decodedText: string) => {
+  const handleQrDecoded = async (decodedText: string, fromScanner = false) => {
     await stopCamera()
     setQrInput(decodedText)
+    setScannedBanner(fromScanner ? decodedText : null)
     setLoading(true)
     setErrorMsg(null)
     setLookupResult(null)
@@ -84,6 +86,7 @@ export function ScanInvoicePage() {
   const startCamera = async () => {
     setCameraError(null)
     setErrorMsg(null)
+    setScannedBanner(null)
     try {
       await stopCamera()
       const scanner = new Html5Qrcode('qr-reader-region')
@@ -93,7 +96,7 @@ export function ScanInvoicePage() {
         { facingMode: 'environment' },
         { fps: 10, qrbox: { width: 240, height: 240 } },
         (decodedText) => {
-          void handleQrDecoded(decodedText)
+          void handleQrDecoded(decodedText, true)
         },
         () => {
           // frame sem QR Code detectado ainda
@@ -127,7 +130,7 @@ export function ScanInvoicePage() {
       const scanner = new Html5Qrcode('qr-file-temp')
       const decoded = await scanner.scanFile(file, true)
       scanner.clear()
-      await handleQrDecoded(decoded)
+      await handleQrDecoded(decoded, true)
     } catch {
       setErrorMsg('Não foi possível detectar um QR Code válido nesta imagem. Tente colar o link manualmente.')
       setLoading(false)
@@ -503,6 +506,22 @@ export function ScanInvoicePage() {
           </div>
         )}
       </div>
+
+      {/* Confirmação imediata de leitura do QR Code */}
+      {scannedBanner && (
+        <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-2xl p-4 flex items-start gap-3">
+          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+          <div className="min-w-0 text-sm">
+            <p className="font-bold text-emerald-950">QR Code escaneado com sucesso!</p>
+            <p className="text-xs text-emerald-800 mt-1 break-all">{scannedBanner}</p>
+            {loading && (
+              <p className="text-xs font-medium text-emerald-700 mt-1">
+                Consultando dados da nota na SEFAZ...
+              </p>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Erro */}
       {errorMsg && (

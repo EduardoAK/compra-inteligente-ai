@@ -32,11 +32,14 @@ export function DashboardPage() {
   const [report, setReport] = useState<SmartAnalysisReport | null>(null)
   const [invoices, setInvoices] = useState<Invoice[]>([])
   const [loading, setLoading] = useState(true)
+  const [slowLoading, setSlowLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const loadData = async () => {
     setLoading(true)
+    setSlowLoading(false)
     setError(null)
+    const timer = window.setTimeout(() => setSlowLoading(true), 3000)
     try {
       const [fin, rep, invs] = await Promise.all([
         api.getFinanceSummary(),
@@ -49,6 +52,7 @@ export function DashboardPage() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erro ao carregar dashboard.')
     } finally {
+      window.clearTimeout(timer)
       setLoading(false)
     }
   }
@@ -59,12 +63,22 @@ export function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="space-y-6 animate-pulse">
-        <div className="h-24 bg-white rounded-2xl border border-slate-200" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-28 bg-white rounded-2xl border border-slate-200" />
-          ))}
+      <div className="space-y-6">
+        {slowLoading && (
+          <div className="bg-blue-50 border border-blue-200 text-blue-900 rounded-2xl p-4 text-sm">
+            <p className="font-semibold">Conectando ao servidor em nuvem...</p>
+            <p className="text-xs text-blue-700 mt-0.5">
+              Se o servidor estava em repouso por inatividade, a primeira resposta pode levar até 50 segundos. Aguarde um instante.
+            </p>
+          </div>
+        )}
+        <div className="space-y-6 animate-pulse">
+          <div className="h-24 bg-white rounded-2xl border border-slate-200" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="h-28 bg-white rounded-2xl border border-slate-200" />
+            ))}
+          </div>
         </div>
       </div>
     )
